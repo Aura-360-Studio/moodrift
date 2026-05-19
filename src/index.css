@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --secondary: 210 40% 96.1%;
+    --accent: 210 40% 96.1%;
+    --muted: 215.4 16.3% 46.9%;
+    
+    --mood-transition-speed: 0.5s;
+    --mood-transition-ease: ease-in-out;
+  }
+}
+
+body {
+  @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] transition-colors duration-500;
+  overscroll-behavior-y: none; /* Good for PWA/mobile */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Base custom classes to react to moods */
+.mood-angry {
+  --background: 0 84% 60%;
+  --foreground: 0 0% 100%;
+  --primary: 0 100% 20%;
+  --secondary: 0 80% 50%;
+  --accent: 0 90% 40%;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: -1px;
+}
+
+.mood-sad {
+  --background: 220 10% 20%;
+  --foreground: 220 20% 80%;
+  --primary: 220 30% 30%;
+  --secondary: 220 15% 25%;
+  --accent: 220 20% 35%;
+  font-family: 'Georgia', serif;
+  filter: grayscale(0.5) blur(0.5px);
+  transition: all 2s ease;
+}
+
+.mood-happy {
+  --background: 45 100% 60%;
+  --foreground: 30 100% 15%;
+  --primary: 35 100% 50%;
+  --secondary: 40 100% 70%;
+  --accent: 20 100% 50%;
+  font-family: 'Comic Sans MS', 'Rounded Mplus 1c', sans-serif;
+}
+
+.mood-confused {
+  --background: 280 50% 60%;
+  --foreground: 120 100% 20%;
+  --primary: 150 80% 40%;
+  --secondary: 300 60% 70%;
+  --accent: 60 100% 50%;
+  font-family: 'Courier New', monospace;
+  /* subtle distortion */
+  transform: skewX(-2deg) skewY(1deg);
+}
+
+.mood-tired {
+  --background: 240 10% 5%;
+  --foreground: 240 5% 40%;
+  --primary: 240 10% 15%;
+  --secondary: 240 5% 10%;
+  --accent: 240 10% 20%;
+  font-family: 'Verdana', sans-serif;
+  opacity: 0.8;
+  transition: all 3s ease-in-out;
+}
